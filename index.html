@@ -267,8 +267,8 @@ prevu=()=>{const d0=ymd(new Date(Date.now()-29*864e5)),o=S.orders.filter(x=>x.so
 /* message au livreur : adresse, téléphone et montant à encaisser */
 const lvT=n=>(LV().find(y=>y.nom===n)||(LV().length===1?LV()[0]:null)),
 txL=l=>l.map(o=>`*${o.num}*\n👤 ${o.nom}\n📞 ${o.tel}\n📍 ${[o.adresse,o.ville].filter(Boolean).join(', ')}\n🧴 ${nb(sum(o.lignes,x=>+x.qte))} parfums :\n${o.lignes.map((x,k)=>`${k+1}. ${x.nom}${+x.qte>1?' × '+nb(x.qte):''}`).join('\n')}\n💰 À encaisser : ${dh(reste(o))}`).join('\n\n──────────\n\n'),
-/* au livreur : téléphone, adresse et total, sans les parfums ; au collaborateur (n = null) : tout */
-txV=l=>l.map(o=>`📞 ${o.tel}\n📍 ${[o.adresse,o.ville].filter(Boolean).join(', ')}\n💰 À encaisser : ${dh(reste(o))}`).join('\n\n──────────\n\n'),
+/* au livreur : nom, téléphone, adresse et total, sans les parfums ; au collaborateur (n = null) : tout */
+txV=l=>l.map(o=>`👤 ${o.nom}\n📞 ${o.tel}\n📍 ${[o.adresse,o.ville].filter(Boolean).join(', ')}\n💰 À encaisser : ${dh(reste(o))}`).join('\n\n──────────\n\n'),
 waL=(l,n)=>'https://wa.me/'+(n===null?'':(lvT(n)?.tel||'').replace(/\D/g,'').replace(/^0/,'212'))+'?text='+encodeURIComponent(n===null?txL(l):txV(l)),
 bLv=o=>`<a class="btn b2" target="_blank" rel="noopener" href="${esc(waL([o],o.livreur||''))}">WhatsApp au livreur</a>`;
 /* livreurs hors Ozon et leurs villes */
